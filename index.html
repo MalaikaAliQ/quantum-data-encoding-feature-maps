@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Quantum Feature Maps &amp; Data Encoding — Interactive Simulation</title>
+  <meta name="description" content="Interactive visual quantum machine learning simulator covering the Input Bottleneck, Basis/Amplitude/Angle Encoding, ZZFeatureMap, NISQ Hardware Constraints, and VQC Cybersecurity Anomaly Detection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Gradient Accent Strip matching QNG Study Guide -->
+  <div class="top-gradient-bar"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>QNG Quantum × AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#roadmap">1. Roadmap</a>
+        <a href="#bottleneck">2. Bottleneck</a>
+        <a href="#encodings">3. Encodings</a>
+        <a href="#comparison">4. Compare</a>
+        <a href="#zzfeaturemap">5. ZZFeatureMap</a>
+        <a href="#hardware">6. Hardware</a>
+        <a href="#cybersecurity">7. VQC Cyber</a>
+        <a href="#review">8. Q&amp;A</a>
+      </nav>
+      <button id="theme-toggle" class="btn-ghost" type="button">☀️ Light Mode</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="eyebrow">QNG QUANTUM × AI WINTER SCHOOL • DAY 2 INTERACTIVE SIMULATOR</div>
+      <h1>Introduction to Quantum Feature Maps &amp; Data Encoding</h1>
+      <p class="hero-sub">
+        Explore every concept from the Day 2 study guide through live, real-time quantum statevector simulations —
+        from exponential Hilbert-space scaling and Bloch sphere rotations to 2-qubit <code>ZZFeatureMap</code> kernels
+        and Variational Quantum Circuits for cybersecurity anomaly detection.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-chip"><strong>Speaker &amp; Co-Mentor:</strong> Malaika Qitluq</span>
+        <span class="meta-chip">⚡ Live Complex Statevector Engine</span>
+        <span class="meta-chip">🧪 8 Interactive Modules</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#bottleneck" class="btn-primary">Launch Simulations ↓</a>
+        <a href="#zzfeaturemap" class="btn-secondary">Jump to ZZFeatureMap</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: SESSION ROADMAP                                       -->
+    <!-- ================================================================ -->
+    <section id="roadmap" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>Session Roadmap</h2>
+          <p class="sec-desc">Follow the exact Day 2 agenda — click any module to jump directly to its interactive simulation.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <a href="#bottleneck" class="roadmap-card">
+          <span class="rm-time">8:00–8:15 PM IST</span>
+          <h3>The Input Bottleneck</h3>
+          <p>Why loading classical data into quantum states is often the hardest step in QML.</p>
+        </a>
+        <a href="#encodings" class="roadmap-card">
+          <span class="rm-time">8:15–8:50 PM IST</span>
+          <h3>Core Encoding Methods</h3>
+          <p>Basis, amplitude, and angle encoding definitions, scaling, and NISQ readiness.</p>
+        </a>
+        <a href="#zzfeaturemap" class="roadmap-card">
+          <span class="rm-time">8:50–9:10 PM IST</span>
+          <h3>Quantum Feature Maps</h3>
+          <p>Hilbert-space kernels, entanglement, and the 2-qubit <code>ZZFeatureMap</code> circuit.</p>
+        </a>
+        <a href="#hardware" class="roadmap-card">
+          <span class="rm-time">9:10–9:25 PM IST</span>
+          <h3>Hardware &amp; Cybersecurity</h3>
+          <p>Balancing qubit count, depth, and noise; applying VQCs to network anomaly detection.</p>
+        </a>
+        <a href="#review" class="roadmap-card">
+          <span class="rm-time">9:25–9:45 PM IST</span>
+          <h3>Live Q&amp;A &amp; Review</h3>
+          <p>Post-session review prompts, detailed explanations, and personal study notes.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: THE INPUT BOTTLENECK                                  -->
+    <!-- ================================================================ -->
+    <section id="bottleneck" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2>The Input Bottleneck: Classical vs. Quantum Scaling</h2>
+          <p class="sec-desc">
+            While <strong>N</strong> classical bits hold <strong>N</strong> binary values at a time, <strong>N</strong> qubits span a Hilbert space of
+            <strong>2<sup>N</sup></strong> complex amplitudes simultaneously. Preparing an arbitrary state requires deep, noise-sensitive circuits — making data encoding the ceiling on model accuracy and runtime.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="control-row">
+          <label for="bottleneck-n" class="slider-label">
+            Number of Bits / Qubits (<strong>N</strong>): <span id="bottleneck-n-val" class="mono accent">4</span>
+          </label>
+          <input type="range" id="bottleneck-n" min="1" max="10" step="1" value="4" />
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-box">
+            <span class="stat-lbl">Classical Register (N)</span>
+            <strong id="classical-count" class="stat-val cyan">4</strong>
+            <span class="stat-sub">independent binary values</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl">Quantum Hilbert Space (2<sup>N</sup>)</span>
+            <strong id="quantum-count" class="stat-val violet">16</strong>
+            <span class="stat-sub">simultaneous complex amplitudes</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl">State-Space Expansion</span>
+            <strong id="compression-ratio" class="stat-val emerald">4.0×</strong>
+            <span class="stat-sub">amplitudes per classical bit</span>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="subpanel">
+            <h4>Register Comparison (Live)</h4>
+            <p class="mini-note">Classical Bits (Linear N):</p>
+            <div id="classical-register-viz" class="reg-grid"></div>
+            <p class="mini-note" style="margin-top: 14px;">Quantum Statevector Amplitudes (Exponential 2<sup>N</sup>):</p>
+            <div id="quantum-register-viz" class="reg-grid"></div>
+          </div>
+
+          <div class="subpanel">
+            <h4>Exponential Scaling Curve (N vs 2<sup>N</sup>)</h4>
+            <div class="canvas-wrap h-260">
+              <canvas id="scaling-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: THREE CORE ENCODING METHODS                           -->
+    <!-- ================================================================ -->
+    <section id="encodings" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2>Three Core Encoding Methods</h2>
+          <p class="sec-desc">Interact directly with Basis, Amplitude, and Angle encoding to see how classical inputs transform into quantum circuits and statevectors.</p>
+        </div>
+      </div>
+
+      <!-- 3A: BASIS ENCODING -->
+      <div class="card encoding-card">
+        <div class="enc-header">
+          <div>
+            <span class="badge badge-cyan">Method 1 · Discrete Binary Masks</span>
+            <h3>Basis Encoding</h3>
+            <p class="formula"><code>|x⟩ = |b₁b₂…bₙ⟩</code> · Qubits: <strong>O(N)</strong> · Depth: <strong>O(1) shallow</strong> · NISQ: <strong>High</strong></p>
+          </div>
+          <div class="enc-readout">
+            <div id="basis-ket" class="mono big-ket">|x⟩ = |1011⟩</div>
+            <div id="basis-stats" class="muted mono">4 Qubits · Depth 1</div>
+          </div>
+        </div>
+        <p class="enc-desc">
+          Maps binary strings directly onto computational basis states by applying a Pauli-<code>X</code> gate wherever a bit equals <code>1</code>. Click the bits below to toggle the binary mask:
+        </p>
+
+        <div class="split-2">
+          <div class="subpanel">
+            <h4>1. Toggle Classical Binary Input</h4>
+            <div id="basis-bit-controls" class="bit-row"></div>
+            <h4 style="margin-top: 16px;">2. Generated Shallow Circuit</h4>
+            <div id="basis-circuit" class="circuit-box"></div>
+          </div>
+          <div class="subpanel">
+            <h4>3. Computational Basis Probabilities (16 States)</h4>
+            <div id="basis-probs" class="prob-chart"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B: AMPLITUDE ENCODING -->
+      <div class="card encoding-card">
+        <div class="enc-header">
+          <div>
+            <span class="badge badge-violet">Method 2 · Image Pixels</span>
+            <h3>Amplitude Encoding</h3>
+            <p class="formula"><code>|φ(x)⟩ = ∑ xᵢ |i⟩</code> (‖x‖ = 1) · Qubits: <strong>O(log N)</strong> · Depth: <strong>O(N) deep</strong> · NISQ: <strong>Low</strong></p>
+          </div>
+          <div class="enc-readout">
+            <div id="amp-norm" class="mono">‖x‖ = 1.376 → Normalized</div>
+            <div id="amp-qubits" class="muted mono">4 features → 2 Qubits</div>
+          </div>
+        </div>
+        <p class="enc-desc">
+          Compresses 4 image pixel intensities exponentially into just <strong>2 qubits</strong> by encoding normalized features directly into probability amplitudes. Adjust the 2×2 pixel intensities below:
+        </p>
+
+        <div class="split-2">
+          <div class="subpanel">
+            <h4>1. 2×2 Grayscale Pixel Patch (4 Features)</h4>
+            <div class="pixel-layout">
+              <div class="pixel-grid-2x2">
+                <div id="amp-pixel-0" class="pixel-tile"><span>p₀</span><strong>0.85</strong></div>
+                <div id="amp-pixel-1" class="pixel-tile"><span>p₁</span><strong>0.25</strong></div>
+                <div id="amp-pixel-2" class="pixel-tile"><span>p₂</span><strong>0.45</strong></div>
+                <div id="amp-pixel-3" class="pixel-tile"><span>p₃</span><strong>0.95</strong></div>
+              </div>
+              <div class="pixel-sliders">
+                <label>Pixel p₀: <span id="amp-val-0" class="mono">0.85</span>
+                  <input type="range" id="amp-slider-0" min="0" max="1" step="0.05" value="0.85" />
+                </label>
+                <label>Pixel p₁: <span id="amp-val-1" class="mono">0.25</span>
+                  <input type="range" id="amp-slider-1" min="0" max="1" step="0.05" value="0.25" />
+                </label>
+                <label>Pixel p₂: <span id="amp-val-2" class="mono">0.45</span>
+                  <input type="range" id="amp-slider-2" min="0" max="1" step="0.05" value="0.45" />
+                </label>
+                <label>Pixel p₃: <span id="amp-val-3" class="mono">0.95</span>
+                  <input type="range" id="amp-slider-3" min="0" max="1" step="0.05" value="0.95" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h4>2. Normalized 2-Qubit Statevector Amplitudes</h4>
+            <div id="amp-bars" class="amp-bars"></div>
+            <div class="callout-warn">
+              <strong>NISQ Trade-off:</strong> Exponential qubit compression <code>O(log N)</code> comes at the cost of deep multi-controlled rotation state-preparation circuits <code>O(N)</code> that accumulate noise on current hardware.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3C: ANGLE ENCODING -->
+      <div class="card encoding-card">
+        <div class="enc-header">
+          <div>
+            <span class="badge badge-emerald">Method 3 · Tabular &amp; Sensor Data</span>
+            <h3>Angle Encoding</h3>
+            <p class="formula"><code>R_y(xᵢ)|0⟩</code> · Qubits: <strong>O(N)</strong> · Depth: <strong>O(1) constant</strong> · NISQ: <strong>Very High</strong></p>
+          </div>
+          <div class="enc-readout">
+            <div class="mono emerald">Constant Depth O(1)</div>
+            <div class="muted mono">0 CNOTs · Parallel Ry Gates</div>
+          </div>
+        </div>
+        <p class="enc-desc">
+          Encodes each continuous classical feature as a single-qubit rotation angle around the Y-axis of the Bloch sphere. Drag the sensor sliders to rotate each qubit live:
+        </p>
+
+        <div class="bloch-grid">
+          <div class="bloch-card">
+            <div class="canvas-wrap h-200"><canvas id="bloch-0"></canvas></div>
+            <label>Feature x₀: <span id="angle-val-0" class="mono">0.80 rad</span>
+              <input type="range" id="angle-slider-0" min="0" max="3.14" step="0.02" value="0.80" />
+            </label>
+            <div id="bloch-prob-0" class="mono mini-prob"></div>
+          </div>
+
+          <div class="bloch-card">
+            <div class="canvas-wrap h-200"><canvas id="bloch-1"></canvas></div>
+            <label>Feature x₁: <span id="angle-val-1" class="mono">1.90 rad</span>
+              <input type="range" id="angle-slider-1" min="0" max="3.14" step="0.02" value="1.90" />
+            </label>
+            <div id="bloch-prob-1" class="mono mini-prob"></div>
+          </div>
+
+          <div class="bloch-card">
+            <div class="canvas-wrap h-200"><canvas id="bloch-2"></canvas></div>
+            <label>Feature x₂: <span id="angle-val-2" class="mono">2.70 rad</span>
+              <input type="range" id="angle-slider-2" min="0" max="3.14" step="0.02" value="2.70" />
+            </label>
+            <div id="bloch-prob-2" class="mono mini-prob"></div>
+          </div>
+        </div>
+
+        <div class="subpanel" style="margin-top: 16px;">
+          <h4>Constant-Depth Parallel Circuit (O(1))</h4>
+          <div id="angle-circuit" class="circuit-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 4: SIDE-BY-SIDE COMPARISON                               -->
+    <!-- ================================================================ -->
+    <section id="comparison" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>Side-by-Side Comparison &amp; Scaling Calculator</h2>
+          <p class="sec-desc">Select a dataset feature count <strong>N</strong> to compare exact qubit requirements, circuit depth, and NISQ readiness across all three encoding methods.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preset-bar">
+          <span class="mono muted">Dataset Features (N = <strong id="compare-n-display" class="accent">16</strong>):</span>
+          <div class="btn-group">
+            <button class="cmp-preset" data-n="4" type="button">N = 4</button>
+            <button class="cmp-preset active" data-n="16" type="button">N = 16</button>
+            <button class="cmp-preset" data-n="64" type="button">N = 64</button>
+            <button class="cmp-preset" data-n="1024" type="button">N = 1,024 (Image)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Formula</th>
+                <th>Qubits (Big-O)</th>
+                <th>Live Qubits</th>
+                <th>Depth (Big-O)</th>
+                <th>Live Est. Depth</th>
+                <th>NISQ Readiness</th>
+                <th>Example Dataset</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Basis Encoding</strong></td>
+                <td><code>|x⟩ = |b₁…bₙ⟩</code></td>
+                <td><code>O(N)</code></td>
+                <td id="cmp-basis-q" class="mono accent">16 qubits</td>
+                <td><code>O(1)</code> shallow</td>
+                <td id="cmp-basis-d" class="mono">1 layer</td>
+                <td><span class="pill pill-good">High</span></td>
+                <td>Binary masks</td>
+              </tr>
+              <tr>
+                <td><strong>Amplitude Encoding</strong></td>
+                <td><code>|φ(x)⟩ = ∑ xᵢ |i⟩</code></td>
+                <td><code>O(log N)</code></td>
+                <td id="cmp-amp-q" class="mono violet">4 qubits</td>
+                <td><code>O(N)</code> deep</td>
+                <td id="cmp-amp-d" class="mono rose">~32 layers</td>
+                <td><span class="pill pill-bad">Low (deep)</span></td>
+                <td>Image pixels</td>
+              </tr>
+              <tr>
+                <td><strong>Angle Encoding</strong></td>
+                <td><code>R_y(xᵢ)|0⟩</code></td>
+                <td><code>O(N)</code></td>
+                <td id="cmp-angle-q" class="mono emerald">16 qubits</td>
+                <td><code>O(1)</code> constant</td>
+                <td id="cmp-angle-d" class="mono emerald">1 layer</td>
+                <td><span class="pill pill-best">Very High</span></td>
+                <td>Tabular sensor data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 5: QUANTUM FEATURE MAPS & 2-QUBIT ZZFeatureMap           -->
+    <!-- ================================================================ -->
+    <section id="zzfeaturemap" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">05</span>
+        <div>
+          <h2>Quantum Feature Maps &amp; the 2-Qubit ZZFeatureMap</h2>
+          <p class="sec-desc">
+            A quantum feature map <code>x → |φ(x)⟩</code> embeds classical data into Hilbert space so a linear hyperplane can separate nonlinear patterns.
+            Toggle the entangling <code>CNOT – Rz(x₀x₁) – CNOT</code> block below to see how entanglement transforms the quantum kernel <code>K(x, x′) = |⟨φ(x) | φ(x′)⟩|²</code>!
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="formula-banner">
+          <span>Quantum Kernel:</span>
+          <code>K(x, x′) = |⟨φ(x) | φ(x′)⟩|²</code>
+          <span class="kernel-live">Live K(x, x′) = <strong id="zz-kernel-score">0.0000</strong></span>
+        </div>
+        <div class="kernel-meter">
+          <div id="zz-kernel-bar" class="kernel-meter-fill"></div>
+        </div>
+
+        <!-- Interactive 2-Qubit ZZFeatureMap Circuit -->
+        <div class="zz-circuit-visual">
+          <div class="zz-wire">
+            <span class="wire-label">q₀ |0⟩</span>
+            <div class="zz-gates">
+              <span class="gate gate-h">H</span>
+              <span id="zz-gate-x0" class="gate gate-rz">Rz(1.2)</span>
+              <div id="zz-entangle-block" class="entangle-group">
+                <div class="cnot-col"><span class="cnot-dot"></span><span class="cnot-vert"></span></div>
+                <span class="gate-spacer"></span>
+                <div class="cnot-col"><span class="cnot-dot"></span><span class="cnot-vert"></span></div>
+              </div>
+            </div>
+            <span class="wire-out">|φ(x)⟩</span>
+          </div>
+          <div class="zz-wire">
+            <span class="wire-label">q₁ |0⟩</span>
+            <div class="zz-gates">
+              <span class="gate gate-h">H</span>
+              <span id="zz-gate-x1" class="gate gate-rz">Rz(2.4)</span>
+              <div class="entangle-group-bottom">
+                <span class="cnot-target">⊕</span>
+                <span id="zz-gate-x0x1" class="gate gate-zz">Rz(2.9)</span>
+                <span class="cnot-target">⊕</span>
+              </div>
+            </div>
+            <span class="wire-out"></span>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="subpanel">
+            <h4>Feature Controls &amp; Entanglement</h4>
+            <div class="toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="zz-entangle-toggle" checked />
+                <span><strong>Enable Entanglement</strong> (<code>CNOT–Rz(x₀x₁)–CNOT</code>)</span>
+              </label>
+              <label class="reps-label">
+                Reps:
+                <select id="zz-reps">
+                  <option value="1" selected>1 Layer</option>
+                  <option value="2">2 Layers</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="slider-group">
+              <div class="point-tag gold">Reference Point x = (x₀, x₁)</div>
+              <label>x₀: <span id="zz-x0-val" class="mono">1.20</span>
+                <input type="range" id="zz-x0" min="0" max="6.28" step="0.05" value="1.2" />
+              </label>
+              <label>x₁: <span id="zz-x1-val" class="mono">2.40</span>
+                <input type="range" id="zz-x1" min="0" max="6.28" step="0.05" value="2.4" />
+              </label>
+            </div>
+
+            <div class="slider-group">
+              <div class="point-tag rose">Comparison Point x′ = (x′₀, x′₁)</div>
+              <label>x′₀: <span id="zz-xp0-val" class="mono">2.80</span>
+                <input type="range" id="zz-xp0" min="0" max="6.28" step="0.05" value="2.8" />
+              </label>
+              <label>x′₁: <span id="zz-xp1-val" class="mono">1.10</span>
+                <input type="range" id="zz-xp1" min="0" max="6.28" step="0.05" value="1.1" />
+              </label>
+            </div>
+
+            <h4 style="margin-top: 14px;">Complex Statevector |φ(x)⟩ Phases</h4>
+            <div id="zz-statevector" class="zz-state-grid"></div>
+          </div>
+
+          <div class="subpanel">
+            <h4>2D Quantum Kernel Landscape K(x, ·)</h4>
+            <p class="mini-note">Bright cyan/white = high similarity <code>K ≈ 1</code>; dark indigo = orthogonal <code>K ≈ 0</code>. Toggle entanglement to see nonlinear interference ripples!</p>
+            <div class="canvas-wrap h-340">
+              <canvas id="kernel-heatmap"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 6: HARDWARE CONSTRAINTS & RULES OF THUMB                 -->
+    <!-- ================================================================ -->
+    <section id="hardware" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">06</span>
+        <div>
+          <h2>Hardware Constraints &amp; NISQ Rules of Thumb</h2>
+          <p class="sec-desc">
+            Balance <strong>Qubit Count (≤ 10)</strong>, <strong>Circuit Depth (&lt; 20)</strong>, and <strong>CNOT Gate Count</strong> to see how gate errors and decoherence impact real NISQ circuit fidelity.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="rules-bar">
+          <span id="rule-qubits" class="rule-pill pass">✓ ≤ 10 Qubits</span>
+          <span id="rule-depth" class="rule-pill pass">✓ Depth &lt; 20</span>
+          <span id="rule-cnot" class="rule-pill pass">✓ Low CNOT Count</span>
+        </div>
+
+        <div class="split-2">
+          <div class="subpanel">
+            <h4>Circuit Budget Controls</h4>
+            <div class="slider-group">
+              <label>Qubit Count: <strong id="hw-qubits-val" class="mono accent">6</strong> (Rule: ≤ 10 for fast local sim)
+                <input type="range" id="hw-qubits" min="1" max="20" step="1" value="6" />
+              </label>
+              <label>Circuit Depth: <strong id="hw-depth-val" class="mono accent">12</strong> layers (Rule: &lt; 20 on NISQ)
+                <input type="range" id="hw-depth" min="1" max="45" step="1" value="12" />
+              </label>
+              <label>Single-Qubit Gates (0.1% err): <strong id="hw-1q-val" class="mono">18</strong>
+                <input type="range" id="hw-1q" min="0" max="100" step="1" value="18" />
+              </label>
+              <label>Two-Qubit CNOT Gates (1.5% err): <strong id="hw-cnot-val" class="mono rose">6</strong>
+                <input type="range" id="hw-cnot" min="0" max="60" step="1" value="6" />
+              </label>
+            </div>
+
+            <div class="hw-metrics">
+              <div class="hw-metric-box">
+                <span class="stat-lbl">Estimated NISQ Fidelity</span>
+                <div id="hw-fidelity-val" class="fidelity-big good">76.5%</div>
+              </div>
+              <div class="hw-metric-box">
+                <span class="stat-lbl">Local Statevector Memory</span>
+                <div id="hw-ram-val" class="mono" style="margin-top:6px;">64 amps (1.0 KB)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h4>Fidelity Decay vs. Circuit Depth</h4>
+            <div class="canvas-wrap h-280">
+              <canvas id="fidelity-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 7: APPLIED SPOTLIGHT — CYBERSECURITY ANOMALY DETECTION   -->
+    <!-- ================================================================ -->
+    <section id="cybersecurity" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">07</span>
+        <div>
+          <h2>Applied Spotlight: Cybersecurity Anomaly Detection (VQC)</h2>
+          <p class="sec-desc">
+            A 3-qubit Variational Quantum Circuit (VQC) classifies live network traffic via a 3-step pipeline:
+            <strong>(1) Extract Network Features</strong> → <strong>(2) Angle Encoding R<sub>y</sub>(xᵢ)</strong> → <strong>(3) Trainable Variational Layer</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 3-Step Pipeline Diagram -->
+        <div class="pipeline-strip">
+          <div class="pipe-step">
+            <span class="pipe-num">Step 1</span>
+            <strong>Extract Features</strong>
+            <span>Packet Size, Flow Duration, Port Count</span>
+          </div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step">
+            <span class="pipe-num">Step 2</span>
+            <strong>Angle Encoding</strong>
+            <span class="mono">
+              <em id="vqc-enc-0">Ry(2.75)</em> ·
+              <em id="vqc-enc-1">Ry(0.30)</em> ·
+              <em id="vqc-enc-2">Ry(2.65)</em>
+            </span>
+          </div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step">
+            <span class="pipe-num">Step 3</span>
+            <strong>Variational Layer U(θ)</strong>
+            <span>Trainable R<sub>y</sub>(θ) + 2 CNOTs → ⟨Z₂⟩</span>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="subpanel">
+            <h4>Simulate Network Traffic Flow</h4>
+            <div class="btn-group wrap" style="margin-bottom: 12px;">
+              <button class="cyber-preset" data-preset="https" type="button">🟢 Normal HTTPS</button>
+              <button class="cyber-preset" data-preset="dns" type="button">🟢 DNS Lookup</button>
+              <button class="cyber-preset" data-preset="ddos" type="button">🔴 DDoS Flood</button>
+              <button class="cyber-preset" data-preset="portscan" type="button">🔴 Port Scan</button>
+              <button class="cyber-preset" data-preset="exfil" type="button">🔴 Data Exfil</button>
+            </div>
+
+            <div class="slider-group">
+              <label>Packet Size (q₀): <span id="cyber-f0-val" class="mono">1313 B</span>
+                <input type="range" id="cyber-f0" min="0" max="3.14" step="0.05" value="2.75" />
+              </label>
+              <label>Flow Duration (q₁): <span id="cyber-f1-val" class="mono">11.5 s</span>
+                <input type="range" id="cyber-f1" min="0" max="3.14" step="0.05" value="0.30" />
+              </label>
+              <label>Port Count (q₂): <span id="cyber-f2-val" class="mono">54 ports</span>
+                <input type="range" id="cyber-f2" min="0" max="3.14" step="0.05" value="2.65" />
+              </label>
+            </div>
+
+            <div class="verdict-panel">
+              <div id="cyber-verdict" class="verdict-badge malicious">🚨 MALICIOUS ANOMALY</div>
+              <div class="verdict-stats mono">
+                <span>Anomaly Score: <strong id="cyber-prob">50.0%</strong></span>
+                <span>⟨Z₂⟩ = <strong id="cyber-expz">0.000</strong></span>
+              </div>
+              <div class="kernel-meter">
+                <div id="cyber-meter-fill" class="kernel-meter-fill cyber-fill"></div>
+              </div>
+            </div>
+
+            <div class="train-controls">
+              <button id="btn-train-vqc" class="btn-primary" type="button">⚡ Train VQC (+28 Epochs)</button>
+              <button id="btn-reset-vqc" class="btn-ghost" type="button">Reset θ</button>
+            </div>
+            <div class="train-metrics mono">
+              <span>Epoch: <strong id="cyber-epoch">0</strong></span>
+              <span>MSE Loss: <strong id="cyber-loss">0.2500</strong></span>
+              <span>Dataset Acc: <strong id="cyber-acc">50%</strong></span>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h4>Live VQC Decision Boundary (Packet Size vs. Port Count)</h4>
+            <p class="mini-note">Click <strong>Train VQC</strong> to run real parameter-shift gradient descent in your browser and watch the quantum decision boundary separate benign (green) from malicious (red) flows!</p>
+            <div class="canvas-wrap h-340">
+              <canvas id="cyber-boundary"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 8: POST-SESSION REVIEW & Q&A PROMPTS                     -->
+    <!-- ================================================================ -->
+    <section id="review" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">08</span>
+        <div>
+          <h2>Post-Session Review, Q&amp;A Prompts &amp; Study Notes</h2>
+          <p class="sec-desc">Test your intuition on the three core review questions from the study guide and save your personal notes as Markdown.</p>
+        </div>
+      </div>
+
+      <div class="qa-list">
+        <div class="qa-card">
+          <div class="qa-q">
+            <span><strong>Q1.</strong> If you have a dataset of 1,024 normalized pixel values, why might amplitude encoding still underperform angle encoding on a real noisy quantum processor?</span>
+            <button class="qa-toggle btn-ghost" type="button">Reveal Explanation</button>
+          </div>
+          <div class="qa-a">
+            Although amplitude encoding compresses 1,024 pixels into just <code>log₂(1024) = 10</code> qubits, preparing an arbitrary 1,024-amplitude state requires an <code>O(N)</code> decomposition of hundreds to thousands of multi-controlled rotations and CNOT gates. On a NISQ device (where depth should stay <code>&lt; 20</code> and CNOT error is ~1–2%), decoherence completely washes out the state before the model even begins! Shallow angle encoding (possibly after classical dimensionality reduction like PCA/CNN pooling) keeps circuit depth <code>O(1)</code> and preserves fidelity.
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <span><strong>Q2.</strong> When adding entanglement in a <code>ZZFeatureMap</code>, how do you balance richer feature interactions against increased CNOT error rates?</span>
+            <button class="qa-toggle btn-ghost" type="button">Reveal Explanation</button>
+          </div>
+          <div class="qa-a">
+            Use hardware-efficient, sparse entanglement topologies (such as <strong>linear</strong> nearest-neighbor chains instead of all-to-all full entanglement), keep repetitions low (1–2 layers), and select only the most correlated feature pairs for <code>CNOT–Rz(xᵢxⱼ)–CNOT</code> blocks. Always verify that the added expressivity improves validation accuracy more than the CNOT noise degrades kernel quality.
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <span><strong>Q3.</strong> Which preprocessing steps are most important before applying angle encoding to network traffic features?</span>
+            <button class="qa-toggle btn-ghost" type="button">Reveal Explanation</button>
+          </div>
+          <div class="qa-a">
+            <strong>(1) Outlier clipping / log-scaling</strong> (network features like packet counts and durations are heavily skewed), <strong>(2) Feature scaling into [0, π] or [-π, π]</strong> to avoid periodic wrap-around ambiguity in <code>R_y(xᵢ)</code> rotations, and <strong>(3) Feature selection / dimensionality reduction</strong> (e.g., PCA or Mutual Information) so the circuit stays within the <code>≤ 10</code> qubit budget.
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Notes Box -->
+      <div class="card notes-card">
+        <div class="notes-header">
+          <h4>📝 Student Notes &amp; Key Questions</h4>
+          <button id="btn-export-notes" class="btn-secondary" type="button">Download Notes (.md)</button>
+        </div>
+        <textarea id="student-notes" rows="5" placeholder="Write your takeaways, questions for Live Q&A, or experiment observations here... (Automatically saved in your browser)"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>QNG Quantum × AI Winter School • Day 2</strong> — Introduction to Quantum Feature Maps &amp; Data Encoding
+      </div>
+      <div class="muted">
+        Speaker &amp; Co-Mentor: Malaika Qitluq · Built as an Interactive Web Simulation
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

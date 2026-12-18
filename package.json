@@ -1,0 +1,22 @@
+{
+  "name": "quantum-data-encoding-feature-maps",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive Quantum Machine Learning simulation covering Data Encoding, Quantum Feature Maps (ZZFeatureMap), NISQ Hardware Constraints, and VQC Cybersecurity Anomaly Detection — QNG Quantum x AI Winter School Day 2.",
+  "scripts": {
+    "dev": "npx serve -l 3000 .",
+    "start": "npx serve -l 3000 ."
+  },
+  "keywords": [
+    "quantum-computing",
+    "qml",
+    "quantum-machine-learning",
+    "feature-maps",
+    "zzfeaturemap",
+    "data-encoding",
+    "vqc",
+    "simulation"
+  ],
+  "author": "Malaika Qitluq",
+  "license": "MIT"
+}
