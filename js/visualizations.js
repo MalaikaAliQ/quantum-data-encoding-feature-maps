@@ -532,3 +532,132 @@ export function drawCyberBoundary(canvas, params, currentFeatures, dataset) {
   ctx.fillText("Port Count (0 → π)", 0, 0);
   ctx.restore();
 }
+
+/**
+ * 6. Quantum Reservoir Computing (QRC) Time-Series Prediction & <Z_i> Trace Chart
+ */
+export function drawQRCChart(canvas, qrcResult) {
+  const { ctx, w, h } = setupHiDPI(canvas);
+  const c = getThemeColors();
+  ctx.clearRect(0, 0, w, h);
+
+  const { targets, predictions, zTraces, washout, splitIdx } = qrcResult;
+  const total = targets.length;
+
+  const pad = { top: 26, right: 18, bottom: 34, left: 44 };
+  const plotW = w - pad.left - pad.right;
+  const topH = Math.round((h - pad.top - pad.bottom) * 0.62);
+  const gap = 22;
+  const botTop = pad.top + topH + gap;
+  const botH = Math.max(40, h - botTop - pad.bottom);
+
+  const xOf = (t) => pad.left + (t / Math.max(1, total - 1)) * plotW;
+  const yTopOf = (v) => pad.top + topH * (1 - v);
+  const yBotOf = (z) => botTop + botH * (1 - (z + 1) / 2);
+
+  // Train vs Test region shading in top panel
+  const splitX = xOf(splitIdx);
+  ctx.fillStyle = c.isLight ? "rgba(2, 132, 199, 0.06)" : "rgba(34, 211, 238, 0.06)";
+  ctx.fillRect(xOf(washout), pad.top, splitX - xOf(washout), topH);
+  ctx.fillStyle = c.isLight ? "rgba(124, 58, 237, 0.07)" : "rgba(167, 139, 250, 0.08)";
+  ctx.fillRect(splitX, pad.top, pad.left + plotW - splitX, topH);
+
+  // Split line
+  ctx.strokeStyle = c.amber;
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(splitX, pad.top);
+  ctx.lineTo(splitX, pad.top + topH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Gridlines for top panel
+  ctx.strokeStyle = c.grid;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 2; i++) {
+    const y = pad.top + (topH * i) / 2;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(pad.left + plotW, y);
+    ctx.stroke();
+    ctx.fillStyle = c.muted;
+    ctx.font = "10px 'JetBrains Mono', monospace";
+    ctx.textAlign = "right";
+    ctx.fillText((1 - i * 0.5).toFixed(1), pad.left - 6, y + 3);
+  }
+
+  // Target series line
+  ctx.beginPath();
+  ctx.strokeStyle = c.cyan;
+  ctx.lineWidth = 2.2;
+  for (let t = washout; t < total; t++) {
+    const x = xOf(t);
+    const y = yTopOf(targets[t]);
+    if (t === washout) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // QRC predicted line
+  ctx.beginPath();
+  ctx.strokeStyle = c.emerald;
+  ctx.lineWidth = 2.2;
+  ctx.setLineDash([5, 3]);
+  for (let t = washout; t < total; t++) {
+    const x = xOf(t);
+    const y = yTopOf(predictions[t]);
+    if (t === washout) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Legend top
+  ctx.font = "600 10.5px 'Inter', sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillStyle = c.cyan;
+  ctx.fillText("— Target x(t+1)", pad.left + 4, pad.top - 9);
+  ctx.fillStyle = c.emerald;
+  ctx.fillText("--- QRC Readout", pad.left + 104, pad.top - 9);
+  ctx.fillStyle = c.amber;
+  ctx.textAlign = "right";
+  ctx.fillText("Train | Test Split", pad.left + plotW, pad.top - 9);
+
+  // Bottom panel: Reservoir qubit expectations <Z_0>, <Z_1>, <Z_2>
+  ctx.strokeStyle = c.grid;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad.left, botTop, plotW, botH);
+
+  // Zero line for <Z>
+  const zeroY = yBotOf(0);
+  ctx.beginPath();
+  ctx.moveTo(pad.left, zeroY);
+  ctx.lineTo(pad.left + plotW, zeroY);
+  ctx.stroke();
+
+  const zColors = [c.cyan, c.violet, c.emerald];
+  zTraces.forEach((trace, qIdx) => {
+    ctx.beginPath();
+    ctx.strokeStyle = zColors[qIdx];
+    ctx.lineWidth = 1.6;
+    for (let t = washout; t < total; t++) {
+      const x = xOf(t);
+      const y = yBotOf(trace[t]);
+      if (t === washout) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  });
+
+  ctx.fillStyle = c.muted;
+  ctx.font = "10px 'JetBrains Mono', monospace";
+  ctx.textAlign = "left";
+  ctx.fillText("Reservoir ⟨Z₀⟩ ⟨Z₁⟩ ⟨Z₂⟩ Temporal States", pad.left + 4, botTop - 6);
+  ctx.textAlign = "right";
+  ctx.fillText("+1", pad.left - 6, botTop + 8);
+  ctx.fillText("-1", pad.left - 6, botTop + botH);
+
+  ctx.textAlign = "center";
+  ctx.fillText("Time Step (t)", pad.left + plotW / 2, h - 8);
+}

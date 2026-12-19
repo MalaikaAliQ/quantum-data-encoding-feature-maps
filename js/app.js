@@ -11,6 +11,7 @@ import {
   drawKernelHeatmap,
   drawFidelityCurve,
   drawCyberBoundary,
+  drawQRCChart,
 } from "./visualizations.js";
 
 // ============================================================================
@@ -46,6 +47,12 @@ const state = {
   cyberDataset: QuantumEngine.getCyberDataset(),
   cyberEpoch: 0,
   cyberTraining: false,
+
+  // Section 8: Quantum Reservoir Computing (QRC)
+  qrcSeries: "sine",
+  qrcCouplingJ: 1.2,
+  qrcFadingGamma: 0.45,
+  qrcRidgeLambda: 0.01,
 };
 
 // ============================================================================
@@ -414,7 +421,32 @@ async function runCyberTraining() {
 }
 
 // ============================================================================
-// SECTION 8: STUDENT NOTES (localStorage + Markdown Export)
+// SECTION 8: QUANTUM RESERVOIR COMPUTING (QRC)
+// ============================================================================
+function renderQRC() {
+  document.getElementById("qrc-j-val").textContent = state.qrcCouplingJ.toFixed(2);
+  document.getElementById("qrc-gamma-val").textContent = state.qrcFadingGamma.toFixed(2);
+  document.getElementById("qrc-lambda-val").textContent = state.qrcRidgeLambda.toFixed(3);
+
+  const res = QuantumEngine.runQuantumReservoir({
+    seriesKind: state.qrcSeries,
+    couplingJ: state.qrcCouplingJ,
+    fadingGamma: state.qrcFadingGamma,
+    ridgeLambda: state.qrcRidgeLambda,
+  });
+
+  const r2El = document.getElementById("qrc-r2-val");
+  r2El.textContent = res.testR2.toFixed(2);
+  r2El.className = `fidelity-big ${res.testR2 >= 0.75 ? "good" : res.testR2 >= 0.4 ? "warn" : "bad"}`;
+
+  document.getElementById("qrc-mse-val").textContent = `${res.trainMSE.toFixed(4)} / ${res.testMSE.toFixed(4)}`;
+
+  const canvas = document.getElementById("qrc-chart");
+  if (canvas) drawQRCChart(canvas, res);
+}
+
+// ============================================================================
+// SECTION 9: STUDENT NOTES (localStorage + Markdown Export)
 // ============================================================================
 function initNotesAndQA() {
   // Accordion toggles
@@ -459,6 +491,7 @@ function renderAll() {
   renderZZFeatureMap();
   renderHardwareBudget();
   renderCyberVQC();
+  renderQRC();
 }
 
 function init() {
@@ -585,6 +618,28 @@ function init() {
     state.cyberParams = [0.4, -0.6, 0.9, 0.3, -0.4, 0.5];
     state.cyberEpoch = 0;
     renderCyberVQC();
+  });
+
+  // Section 8 QRC controls
+  document.querySelectorAll(".qrc-preset").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".qrc-preset").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.qrcSeries = btn.dataset.series;
+      renderQRC();
+    });
+  });
+  document.getElementById("qrc-j").addEventListener("input", (e) => {
+    state.qrcCouplingJ = parseFloat(e.target.value);
+    renderQRC();
+  });
+  document.getElementById("qrc-gamma").addEventListener("input", (e) => {
+    state.qrcFadingGamma = parseFloat(e.target.value);
+    renderQRC();
+  });
+  document.getElementById("qrc-lambda").addEventListener("input", (e) => {
+    state.qrcRidgeLambda = parseFloat(e.target.value);
+    renderQRC();
   });
 
   initNotesAndQA();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Introduction to Quantum Feature Maps &amp; Data Encoding — Interactive Simulation</title>
-  <meta name="description" content="Interactive visual quantum machine learning simulator covering the Input Bottleneck, Basis/Amplitude/Angle Encoding, ZZFeatureMap, NISQ Hardware Constraints, and VQC Cybersecurity Anomaly Detection." />
+  <meta name="description" content="Interactive visual quantum machine learning simulator covering the Input Bottleneck, Basis/Amplitude/Angle Encoding, ZZFeatureMap, NISQ Hardware Constraints, VQC Cybersecurity Anomaly Detection, and Quantum Reservoir Computing (QRC)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -22,14 +22,15 @@
         <span>QNG Quantum × AI</span>
       </a>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#roadmap">1. Roadmap</a>
+        <a href="#roadmap">1. Overview</a>
         <a href="#bottleneck">2. Bottleneck</a>
         <a href="#encodings">3. Encodings</a>
         <a href="#comparison">4. Compare</a>
-        <a href="#zzfeaturemap">5. ZZFeatureMap</a>
+        <a href="#zzfeaturemap">5. Feature Maps</a>
         <a href="#hardware">6. Hardware</a>
-        <a href="#cybersecurity">7. VQC Cyber</a>
-        <a href="#review">8. Q&amp;A</a>
+        <a href="#cybersecurity">7. Cyber VQC</a>
+        <a href="#qrc">8. QRC &amp; AI</a>
+        <a href="#review">9. Takeaways &amp; Q&amp;A</a>
       </nav>
       <button id="theme-toggle" class="btn-ghost" type="button">☀️ Light Mode</button>
     </div>
@@ -38,21 +39,22 @@
   <!-- Hero Section -->
   <section id="top" class="hero">
     <div class="container hero-inner">
-      <div class="eyebrow">QNG QUANTUM × AI WINTER SCHOOL • DAY 2 INTERACTIVE SIMULATOR</div>
-      <h1>Introduction to Quantum Feature Maps &amp; Data Encoding</h1>
+      <div class="eyebrow">QUANTUM MACHINE LEARNING • DAY 2 · QUANTUM × AI WINTER SCHOOL</div>
+      <h1>Introduction to Quantum Feature Maps and Data Encoding</h1>
       <p class="hero-sub">
-        Explore every concept from the Day 2 study guide through live, real-time quantum statevector simulations —
-        from exponential Hilbert-space scaling and Bloch sphere rotations to 2-qubit <code>ZZFeatureMap</code> kernels
-        and Variational Quantum Circuits for cybersecurity anomaly detection.
+        Explore every concept from the Day 2 session through live, real-time quantum statevector simulations —
+        from exponential Hilbert-space scaling and core encodings to <code>ZZFeatureMap</code> kernels,
+        VQC cybersecurity anomaly detection, and Quantum Reservoir Computing (QRC) for physics-informed AI.
       </p>
       <div class="hero-meta">
-        <span class="meta-chip"><strong>Speaker &amp; Co-Mentor:</strong> Malaika Qitluq</span>
-        <span class="meta-chip">⚡ Live Complex Statevector Engine</span>
-        <span class="meta-chip">🧪 8 Interactive Modules</span>
+        <span class="meta-chip"><strong>Malaika Qitluq</strong> • Research Intern at CQT NED University</span>
+        <span class="meta-chip">📅 Monday, 21 December 2026 • 8:00–9:45 PM IST</span>
+        <span class="meta-chip">🧪 9 Interactive Modules</span>
       </div>
       <div class="hero-actions">
         <a href="#bottleneck" class="btn-primary">Launch Simulations ↓</a>
         <a href="#zzfeaturemap" class="btn-secondary">Jump to ZZFeatureMap</a>
+        <a href="#qrc" class="btn-secondary">Explore QRC Simulator</a>
       </div>
     </div>
   </section>
@@ -60,42 +62,65 @@
   <main class="container main-content">
 
     <!-- ================================================================ -->
-    <!-- SECTION 1: SESSION ROADMAP                                       -->
+    <!-- SECTION 1: SESSION OVERVIEW & TIMELINE                           -->
     <!-- ================================================================ -->
     <section id="roadmap" class="section-block">
       <div class="section-head">
         <span class="sec-num">01</span>
         <div>
-          <h2>Session Roadmap</h2>
-          <p class="sec-desc">Follow the exact Day 2 agenda — click any module to jump directly to its interactive simulation.</p>
+          <h2>Session Overview &amp; Timeline</h2>
+          <p class="sec-desc">Meet your speaker and follow the Day 2 agenda — click any timeline block to jump directly to its interactive simulation.</p>
+        </div>
+      </div>
+
+      <!-- Speaker & Session Overview Card (Slide 2) -->
+      <div class="card overview-card">
+        <div class="overview-speaker">
+          <span class="badge badge-emerald">SPEAKER &amp; CO-MENTOR</span>
+          <h3>Malaika Qitluq</h3>
+          <p class="muted">Research Intern at CQT NED University</p>
+        </div>
+        <div class="overview-points">
+          <div class="ov-item">
+            <strong class="cyan">My Research:</strong>
+            <span>Variational quantum circuits for cybersecurity.</span>
+          </div>
+          <div class="ov-item">
+            <strong class="violet">What We'll Compare:</strong>
+            <span>Basis, amplitude, and angle encoding methods.</span>
+          </div>
+          <div class="ov-item">
+            <strong class="emerald">How to Choose:</strong>
+            <span>Qubit count, circuit depth, hardware noise.</span>
+          </div>
         </div>
       </div>
 
       <div class="roadmap-grid">
         <a href="#bottleneck" class="roadmap-card">
-          <span class="rm-time">8:00–8:15 PM IST</span>
-          <h3>The Input Bottleneck</h3>
-          <p>Why loading classical data into quantum states is often the hardest step in QML.</p>
+          <span class="rm-time">8:00–8:15 PM</span>
+          <h3>Input Bottleneck</h3>
+          <p>Why encoding matters and how classical vectors map to quantum states.</p>
         </a>
         <a href="#encodings" class="roadmap-card">
-          <span class="rm-time">8:15–8:50 PM IST</span>
-          <h3>Core Encoding Methods</h3>
-          <p>Basis, amplitude, and angle encoding definitions, scaling, and NISQ readiness.</p>
+          <span class="rm-time">8:15–8:50 PM</span>
+          <h3>Core Encodings</h3>
+          <p>Basis, amplitude, and angle encoding strategies and trade-offs.</p>
         </a>
         <a href="#zzfeaturemap" class="roadmap-card">
-          <span class="rm-time">8:50–9:10 PM IST</span>
-          <h3>Quantum Feature Maps</h3>
-          <p>Hilbert-space kernels, entanglement, and the 2-qubit <code>ZZFeatureMap</code> circuit.</p>
+          <span class="rm-time">8:50–9:10 PM</span>
+          <h3>Feature Maps</h3>
+          <p>Kernels, entanglement, Pauli maps, and the 2-qubit <code>ZZFeatureMap</code>.</p>
         </a>
         <a href="#hardware" class="roadmap-card">
-          <span class="rm-time">9:10–9:25 PM IST</span>
-          <h3>Hardware &amp; Cybersecurity</h3>
-          <p>Balancing qubit count, depth, and noise; applying VQCs to network anomaly detection.</p>
+          <span class="rm-time">9:10–9:25 PM</span>
+          <h3>Hardware &amp; Apps</h3>
+          <p>Noise limits, cybersecurity VQCs, and Quantum Reservoir Computing (QRC).</p>
         </a>
-        <a href="#review" class="roadmap-card">
-          <span class="rm-time">9:25–9:45 PM IST</span>
-          <h3>Live Q&amp;A &amp; Review</h3>
-          <p>Post-session review prompts, detailed explanations, and personal study notes.</p>
+        <a href="#review" class="roadmap-card roadmap-card-dark">
+          <span class="rm-time">9:25–9:45 PM</span>
+          <h3>Live Q&amp;A</h3>
+          <p>Final 20 minutes — key takeaways, review prompts, and discussion.</p>
         </a>
       </div>
     </section>
@@ -155,6 +180,22 @@
             <div class="canvas-wrap h-260">
               <canvas id="scaling-chart"></canvas>
             </div>
+          </div>
+        </div>
+
+        <!-- What is Data Encoding? 3 Pillars (Slide 5) -->
+        <div class="pillars-strip">
+          <div class="pillar-card">
+            <span class="pillar-tag cyan">State Prep</span>
+            <p>Initializes qubits with classical input data.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-tag violet">Unitary Map</span>
+            <p>Applies parameterized gate sequence <code>U(x)</code>.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-tag emerald">Representation</span>
+            <p>Shapes what quantum models can learn.</p>
           </div>
         </div>
       </div>
@@ -263,7 +304,7 @@
           <div>
             <span class="badge badge-emerald">Method 3 · Tabular &amp; Sensor Data</span>
             <h3>Angle Encoding</h3>
-            <p class="formula"><code>R_y(xᵢ)|0⟩</code> · Qubits: <strong>O(N)</strong> · Depth: <strong>O(1) constant</strong> · NISQ: <strong>Very High</strong></p>
+            <p class="formula"><code>|φ(x)⟩ = ⊗ R_y(xᵢ)|0⟩</code> · Qubits: <strong>O(N)</strong> · Depth: <strong>O(1) constant</strong> · NISQ: <strong>Very High</strong></p>
           </div>
           <div class="enc-readout">
             <div class="mono emerald">Constant Depth O(1)</div>
@@ -367,7 +408,7 @@
               </tr>
               <tr>
                 <td><strong>Angle Encoding</strong></td>
-                <td><code>R_y(xᵢ)|0⟩</code></td>
+                <td><code>|φ(x)⟩ = ⊗ R_y(xᵢ)|0⟩</code></td>
                 <td><code>O(N)</code></td>
                 <td id="cmp-angle-q" class="mono emerald">16 qubits</td>
                 <td><code>O(1)</code> constant</td>
@@ -397,6 +438,22 @@
       </div>
 
       <div class="card">
+        <!-- Feature Map Pillars (Slide 8) -->
+        <div class="pillars-strip" style="margin-top: 0; margin-bottom: 16px;">
+          <div class="pillar-card">
+            <span class="pillar-tag emerald">Kernel Trick</span>
+            <p>Computes inner products <code>|⟨φ(x)|φ(x′)⟩|²</code> in Hilbert space.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-tag violet">ZZFeatureMap</span>
+            <p>Adds two-qubit entanglement for nonlinear feature separation.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-tag cyan">Pauli Maps</span>
+            <p>Custom Pauli rotations match domain-specific data structure.</p>
+          </div>
+        </div>
+
         <div class="formula-banner">
           <span>Quantum Kernel:</span>
           <code>K(x, x′) = |⟨φ(x) | φ(x′)⟩|²</code>
@@ -647,14 +704,160 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- SECTION 8: POST-SESSION REVIEW & Q&A PROMPTS                     -->
+    <!-- SECTION 8: QUANTUM RESERVOIR COMPUTING (QRC) & QRC-AGENTS        -->
     <!-- ================================================================ -->
-    <section id="review" class="section-block">
+    <section id="qrc" class="section-block">
       <div class="section-head">
         <span class="sec-num">08</span>
         <div>
-          <h2>Post-Session Review, Q&amp;A Prompts &amp; Study Notes</h2>
-          <p class="sec-desc">Test your intuition on the three core review questions from the study guide and save your personal notes as Markdown.</p>
+          <h2>Quantum Reservoir Computing (QRC) &amp; Physics-Informed AI</h2>
+          <p class="sec-desc">
+            A fixed quantum reservoir acts as a <strong>temporal feature map</strong>: classical streams are injected via <code>R_y(x_t)</code>, evolved through untrained entangling dynamics <code>U_res</code>, and decoded with fast classical ridge regression on <code>⟨Zᵢ⟩</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 3-Stage QRC Pipeline (Slide 11) -->
+        <div class="pipeline-strip">
+          <div class="pipe-step">
+            <span class="pipe-num">1. Input Encoding</span>
+            <strong>Angle Encoding</strong>
+            <span>Classical stream <code>x_t</code> injected via <code>R_y(x_t)</code></span>
+          </div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step">
+            <span class="pipe-num">2. Quantum Reservoir</span>
+            <strong>Fixed Dynamics</strong>
+            <span>Untrained entangling evolution <code>U_res</code></span>
+          </div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step">
+            <span class="pipe-num">3. Classical Readout</span>
+            <strong>Linear Readout</strong>
+            <span>Fast ridge regression on <code>⟨Zᵢ⟩</code></span>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="subpanel">
+            <h4>Live 3-Qubit QRC Time-Series Simulator</h4>
+            <div class="btn-group wrap" style="margin-bottom: 12px;">
+              <button class="qrc-preset active" data-series="sine" type="button">🌊 Harmonic Wave</button>
+              <button class="qrc-preset" data-series="chirp" type="button">📈 Multi-Harmonic</button>
+              <button class="qrc-preset" data-series="burst" type="button">🛡️ Cyber Traffic Burst</button>
+            </div>
+
+            <div class="slider-group">
+              <label>Reservoir Coupling Strength (<strong>J</strong>): <span id="qrc-j-val" class="mono accent">1.20</span>
+                <input type="range" id="qrc-j" min="0.1" max="3.0" step="0.05" value="1.20" />
+              </label>
+              <label>Decoherence Fading Rate (<strong>γ</strong>): <span id="qrc-gamma-val" class="mono violet">0.45</span>
+                <input type="range" id="qrc-gamma" min="0.05" max="0.90" step="0.05" value="0.45" />
+              </label>
+              <label>Ridge Regularization (<strong>λ</strong>): <span id="qrc-lambda-val" class="mono emerald">0.010</span>
+                <input type="range" id="qrc-lambda" min="0.001" max="0.200" step="0.005" value="0.010" />
+              </label>
+            </div>
+
+            <div class="hw-metrics">
+              <div class="hw-metric-box">
+                <span class="stat-lbl">Test Prediction R²</span>
+                <div id="qrc-r2-val" class="fidelity-big good">0.94</div>
+              </div>
+              <div class="hw-metric-box">
+                <span class="stat-lbl">Train / Test MSE</span>
+                <div id="qrc-mse-val" class="mono" style="margin-top:6px;">0.002 / 0.004</div>
+              </div>
+            </div>
+
+            <div class="callout-info">
+              <strong>No Backprop Through Qubits:</strong> Only the classical linear readout weights train via closed-form ridge regression — eliminating barren plateaus and cutting retraining overhead.
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h4>Temporal Prediction &amp; Reservoir ⟨Zᵢ⟩ States</h4>
+            <p class="mini-note">Top: Next-step prediction <code>x(t+1)</code> across Train | Test split. Bottom: Live 3-qubit reservoir expectation traces with fading memory.</p>
+            <div class="canvas-wrap h-340">
+              <canvas id="qrc-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Comparison: Classical ESN vs Quantum QRC (Slide 12) -->
+        <div class="split-2" style="margin-top: 20px;">
+          <div class="subpanel arch-card">
+            <span class="badge badge-cyan">CLASSICAL RESERVOIR (ESN)</span>
+            <h4 style="margin-top: 8px; font-size: 1.05rem;">Fixed Recurrent Network</h4>
+            <ul class="arch-list">
+              <li><strong>State Space:</strong> Scales linearly with <code>N</code> neurons.</li>
+              <li><strong>Input Mapping:</strong> Random matrix <code>W_in x_t</code>.</li>
+              <li><strong>Readout:</strong> Trainable linear output layer.</li>
+            </ul>
+          </div>
+          <div class="subpanel arch-card arch-quantum">
+            <span class="badge badge-emerald">QUANTUM RESERVOIR (QRC)</span>
+            <h4 style="margin-top: 8px; font-size: 1.05rem;">Fixed Entangling Dynamics</h4>
+            <ul class="arch-list">
+              <li><strong class="emerald">State Space:</strong> Scales exponentially as <code>2^N</code>.</li>
+              <li><strong class="emerald">Input Mapping:</strong> Angle encoding <code>R_y(x_t)</code>.</li>
+              <li><strong class="emerald">Readout:</strong> Ridge regression on <code>⟨Zᵢ⟩</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Improving LLMs & Agents via QRC Physics (Slide 13) -->
+        <div class="qrc-agents-block">
+          <div class="eyebrow" style="margin-bottom: 6px;">PHYSICS-INFORMED AI • QRC-AGENTS</div>
+          <h3 class="qrc-subhead">Improving LLMs &amp; Agents via QRC Physics</h3>
+          <div class="pillars-strip" style="margin-top: 12px;">
+            <div class="pillar-card">
+              <span class="pillar-tag cyan">⚡ Unitary Evolution</span>
+              <p>Norm-preserving dynamics stabilize long-horizon agent memory without exploding or vanishing gradients.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-tag violet">🌀 Decoherence Fading</span>
+              <p>Open-system noise naturally implements fading memory, prioritizing recent context over stale tokens.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-tag emerald">⚖️ Thermodynamic Cost</span>
+              <p>Fixed reservoirs cut LLM retraining energy overhead by training only lightweight classical readouts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 9: KEY TAKEAWAYS, REVIEW & LIVE Q&A                      -->
+    <!-- ================================================================ -->
+    <section id="review" class="section-block">
+      <div class="section-head">
+        <span class="sec-num">09</span>
+        <div>
+          <h2>Key Takeaways, Review &amp; Live Q&amp;A</h2>
+          <p class="sec-desc">Review the four core takeaways from Day 2, test your intuition on the review prompts, and export your personal study notes.</p>
+        </div>
+      </div>
+
+      <!-- Key Takeaways Grid (Slide 14) -->
+      <div class="takeaways-grid">
+        <div class="takeaway-card">
+          <strong class="cyan">Encoding Sets the Ceiling</strong>
+          <p>Poor data loading limits model accuracy before training even starts.</p>
+        </div>
+        <div class="takeaway-card">
+          <strong class="violet">Balance Qubits &amp; Depth</strong>
+          <p>Angle encoding leads on NISQ hardware with <code>O(1)</code> constant depth.</p>
+        </div>
+        <div class="takeaway-card">
+          <strong class="emerald">Match Your Domain</strong>
+          <p>Entanglement helps when classical features interact nonlinearly.</p>
+        </div>
+        <div class="takeaway-card">
+          <strong>QRC &amp; Agents</strong>
+          <p>Fixed reservoirs turn encoding into temporal memory with low training cost.</p>
         </div>
       </div>
 
@@ -688,6 +891,16 @@
             <strong>(1) Outlier clipping / log-scaling</strong> (network features like packet counts and durations are heavily skewed), <strong>(2) Feature scaling into [0, π] or [-π, π]</strong> to avoid periodic wrap-around ambiguity in <code>R_y(xᵢ)</code> rotations, and <strong>(3) Feature selection / dimensionality reduction</strong> (e.g., PCA or Mutual Information) so the circuit stays within the <code>≤ 10</code> qubit budget.
           </div>
         </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <span><strong>Q4.</strong> Why does Quantum Reservoir Computing (QRC) avoid variational circuit training bottlenecks, and how does decoherence help?</span>
+            <button class="qa-toggle btn-ghost" type="button">Reveal Explanation</button>
+          </div>
+          <div class="qa-a">
+            In QRC, the entangling quantum unitary <code>U_res</code> is kept <strong>fixed (untrained)</strong>, so only a classical linear readout (ridge regression on <code>⟨Zᵢ⟩</code>) is trained — completely bypassing quantum barren plateaus and expensive parameter-shift optimization. Meanwhile, moderate open-system decoherence acts as a physical <strong>fading memory</strong>, naturally decaying older inputs so the reservoir stays responsive to recent time-series or agent context.
+          </div>
+        </div>
       </div>
 
       <!-- Student Notes Box -->
@@ -698,6 +911,14 @@
         </div>
         <textarea id="student-notes" rows="5" placeholder="Write your takeaways, questions for Live Q&A, or experiment observations here... (Automatically saved in your browser)"></textarea>
       </div>
+
+      <!-- Closing Slide Banner (Slide 15) -->
+      <div class="closing-banner">
+        <span class="rm-time">9:30–9:45 PM IST</span>
+        <h3>Questions &amp; Discussion</h3>
+        <p>Thank you for joining Day 2 of the Quantum × AI Winter School.</p>
+        <div class="closing-accent"></div>
+      </div>
     </section>
 
   </main>
@@ -705,10 +926,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>QNG Quantum × AI Winter School • Day 2</strong> — Introduction to Quantum Feature Maps &amp; Data Encoding
+        <strong>Quantum × AI Winter School • Day 2</strong> — Introduction to Quantum Feature Maps and Data Encoding
       </div>
       <div class="muted">
-        Speaker &amp; Co-Mentor: Malaika Qitluq · Built as an Interactive Web Simulation
+        Malaika Qitluq • Research Intern at CQT NED University · Monday, 21 December 2026
       </div>
     </div>
   </footer>

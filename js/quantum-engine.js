@@ -392,6 +392,200 @@ export const QuantumEngine = (() => {
     return { params: nextParams, ...metrics };
   }
 
+  /**
+   * 7. QUANTUM RESERVOIR COMPUTING (QRC) — 3-Qubit Temporal Feature Map
+   * Pipeline:
+   *  1. Input Encoding: Classical stream x_t via Ry(x_t * pi)
+   *  2. Quantum Reservoir: Fixed entangling unitary U_res(J) + open-system fading (gamma)
+   *  3. Classical Readout: Closed-form Ridge Regression on <Z_i> and <Z_i Z_j>
+   */
+  function generateQRCSeries(kind = "sine", length = 42) {
+    const series = [];
+    for (let t = 0; t < length; t++) {
+      let val = 0.5;
+      if (kind === "sine") {
+        val = 0.5 + 0.34 * Math.sin(0.45 * t) + 0.14 * Math.cos(0.95 * t);
+      } else if (kind === "chirp") {
+        val = 0.5 + 0.28 * Math.sin(0.55 * t) + 0.16 * Math.sin(1.1 * t + 0.6) - 0.08 * Math.cos(1.65 * t);
+      } else if (kind === "burst") {
+        const phase = t % 12;
+        val = 0.18 + 0.68 * Math.exp(-Math.pow(phase - 5, 2) / 3.8) + 0.08 * Math.sin(0.7 * t);
+      }
+      series.push(Math.max(0.02, Math.min(0.98, val)));
+    }
+    return series;
+  }
+
+  function solveLinearSystem(A, b) {
+    const n = A.length;
+    const M = A.map((row, i) => [...row, b[i]]);
+
+    for (let col = 0; col < n; col++) {
+      // Partial pivoting
+      let pivot = col;
+      for (let r = col + 1; r < n; r++) {
+        if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+      }
+      if (Math.abs(M[pivot][col]) < 1e-12) continue;
+      [M[col], M[pivot]] = [M[pivot], M[col]];
+
+      const div = M[col][col];
+      for (let j = col; j <= n; j++) M[col][j] /= div;
+
+      for (let r = 0; r < n; r++) {
+        if (r === col) continue;
+        const factor = M[r][col];
+        for (let j = col; j <= n; j++) {
+          M[r][j] -= factor * M[col][j];
+        }
+      }
+    }
+    return M.map((row) => row[n]);
+  }
+
+  function measure3QubitExpectations(state) {
+    const probs = state.map(cAbs2);
+    // Bit 2 = q0 (MSB, mask 4), Bit 1 = q1 (mask 2), Bit 0 = q2 (LSB, mask 1)
+    let z0 = 0, z1 = 0, z2 = 0, z01 = 0, z12 = 0, z02 = 0;
+    for (let i = 0; i < 8; i++) {
+      const p = probs[i];
+      const s0 = (i & 4) === 0 ? 1 : -1;
+      const s1 = (i & 2) === 0 ? 1 : -1;
+      const s2 = (i & 1) === 0 ? 1 : -1;
+      z0 += p * s0;
+      z1 += p * s1;
+      z2 += p * s2;
+      z01 += p * s0 * s1;
+      z12 += p * s1 * s2;
+      z02 += p * s0 * s2;
+    }
+    return [z0, z1, z2, z01, z12, z02];
+  }
+
+  function runQuantumReservoir({ seriesKind = "sine", couplingJ = 1.2, fadingGamma = 0.45, ridgeLambda = 0.01 }) {
+    const series = generateQRCSeries(seriesKind, 42);
+    const totalSteps = series.length - 1; // predict x_{t+1} from x_t
+    const washout = 4;
+    const splitIdx = 26;
+
+    let state = createZeroState(3);
+    let prevObs = [0, 0, 0, 0, 0, 0];
+
+    const features = [];
+    const targets = [];
+    const zTraces = [[], [], []];
+
+    for (let t = 0; t < totalSteps; t++) {
+      const xt = series[t];
+
+      // Open-system fading: partially reset / damp reservoir amplitudes toward |000>
+      const keep = Math.sqrt(Math.max(0.05, 1 - fadingGamma));
+      const reset = Math.sqrt(Math.min(0.95, fadingGamma));
+      state = state.map((c, idx) => {
+        if (idx === 0) return [c[0] * keep + reset, c[1] * keep];
+        return [c[0] * keep, c[1] * keep];
+      });
+      const norm = Math.sqrt(state.reduce((acc, c) => acc + cAbs2(c), 0)) || 1;
+      state = state.map((c) => [c[0] / norm, c[1] / norm]);
+
+      // Step 1: Input Encoding via Angle Encoding Ry(x_t * pi)
+      state = applySingleQubitGate(state, 3, 0, GateRy(xt * Math.PI));
+      state = applySingleQubitGate(state, 3, 1, GateRy(xt * Math.PI * 0.5));
+
+      // Step 2: Fixed Entangling Reservoir Unitary U_res(J)
+      state = applyCNOT(state, 3, 0, 1);
+      state = applySingleQubitGate(state, 3, 1, GateRz(couplingJ));
+      state = applyCNOT(state, 3, 0, 1);
+
+      state = applyCNOT(state, 3, 1, 2);
+      state = applySingleQubitGate(state, 3, 2, GateRz(couplingJ * 1.35));
+      state = applyCNOT(state, 3, 1, 2);
+
+      state = applyCNOT(state, 3, 2, 0);
+      state = applySingleQubitGate(state, 3, 0, GateRz(couplingJ * 0.85));
+      state = applyCNOT(state, 3, 2, 0);
+
+      // Fixed local reservoir rotations (untrained)
+      state = applySingleQubitGate(state, 3, 0, GateRy(0.65));
+      state = applySingleQubitGate(state, 3, 1, GateRz(1.15));
+      state = applySingleQubitGate(state, 3, 2, GateRy(1.25));
+
+      // Measure <Z_i> and pair correlations with open-system fading memory trace
+      const rawObs = measure3QubitExpectations(state);
+      const obs = rawObs.map((v, k) => (1 - fadingGamma) * prevObs[k] + fadingGamma * v);
+      prevObs = obs;
+
+      zTraces[0].push(obs[0]);
+      zTraces[1].push(obs[1]);
+      zTraces[2].push(obs[2]);
+
+      features.push([1, ...rawObs, ...obs]);
+      targets.push(series[t + 1]);
+    }
+
+    // Step 3: Classical Ridge Regression on training window [washout .. splitIdx)
+    const dim = features[0].length;
+    const XtX = Array.from({ length: dim }, () => new Array(dim).fill(0));
+    const Xty = new Array(dim).fill(0);
+
+    for (let t = washout; t < splitIdx; t++) {
+      const phi = features[t];
+      const y = targets[t];
+      for (let i = 0; i < dim; i++) {
+        Xty[i] += phi[i] * y;
+        for (let j = 0; j < dim; j++) {
+          XtX[i][j] += phi[i] * phi[j];
+        }
+      }
+    }
+    for (let i = 1; i < dim; i++) {
+      XtX[i][i] += ridgeLambda;
+    }
+
+    const weights = solveLinearSystem(XtX, Xty);
+
+    const predictions = features.map((phi) => {
+      let pred = 0;
+      for (let i = 0; i < dim; i++) pred += phi[i] * weights[i];
+      return Math.max(0, Math.min(1, pred));
+    });
+
+    let trainErr = 0, trainCount = 0;
+    let testErr = 0, testCount = 0;
+    let testMean = 0;
+    for (let t = splitIdx; t < totalSteps; t++) testMean += targets[t];
+    testMean /= Math.max(1, totalSteps - splitIdx);
+
+    let testVar = 0;
+    for (let t = washout; t < totalSteps; t++) {
+      const diff = predictions[t] - targets[t];
+      if (t < splitIdx) {
+        trainErr += diff * diff;
+        trainCount++;
+      } else {
+        testErr += diff * diff;
+        testVar += (targets[t] - testMean) ** 2;
+        testCount++;
+      }
+    }
+
+    const trainMSE = trainErr / Math.max(1, trainCount);
+    const testMSE = testErr / Math.max(1, testCount);
+    const testR2 = testVar > 1e-9 ? Math.max(-1, 1 - testErr / testVar) : 0;
+
+    return {
+      targets,
+      predictions,
+      zTraces,
+      washout,
+      splitIdx,
+      trainMSE,
+      testMSE,
+      testR2,
+      weights,
+    };
+  }
+
   return {
     cAbs,
     cAbs2,
@@ -406,5 +600,6 @@ export const QuantumEngine = (() => {
     getCyberDataset,
     computeCyberLoss,
     trainCyberStep,
+    runQuantumReservoir,
   };
 })();
